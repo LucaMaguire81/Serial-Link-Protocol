@@ -28,14 +28,14 @@ pseudo-terminal cable:
 | --- | --- |
 | `transfer_penguin` | `penguin.gif` arrives intact; 14 I frames sent and received; no retransmissions |
 | `byte_stuffing` | 8192 bytes containing `0x7E` and `0x7D` arrive intact |
-| `late_receiver` | the first SET is lost, exactly one 4 s alarm fires, SET is retransmitted, transfer succeeds |
+| `late_receiver` | the first SET is lost, one or more 4 s alarms fire, SET is retransmitted, transfer succeeds |
 | `no_receiver` | three SET attempts, three alarms, failure reported, no output file |
-| `cable_cut` | the cable is cut after three frames for 4.5 s; retransmissions happen and the file is intact |
+| `cable_cut` | the cable is cut after three frames for 2.5 s; retransmissions happen and the file is intact |
 | `noise_rej` | one flipped byte gives a wrong `BCC2`, a `REJ`, a retransmission and an intact file |
 | `blocked_ack_duplicate` | acknowledgements are blocked for 5 s; the receiver reports duplicate I frames and the file is intact |
 
-The full run takes about 35 s, mostly waiting for the three real 4 s timeouts
-(`late_receiver` and `no_receiver`) and the blocked acknowledgement window.
+The full run takes about 35 s, mostly waiting for the real 4 s timeouts of
+`late_receiver` and `no_receiver` and the blocked acknowledgement window.
 
 `tests/run_test1.sh` to `tests/run_test6.sh` are the original laboratory
 scripts. They use the course cable (`bin/cable`) and need `socat` and

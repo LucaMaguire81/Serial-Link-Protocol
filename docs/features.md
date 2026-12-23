@@ -94,7 +94,8 @@ physical port:
 1. transfer of `penguin.gif`, byte-for-byte comparison and counters;
 2. an 8192-byte payload that contains `0x7E` and `0x7D` in every position
    (byte stuffing);
-3. the receiver starts late: one SET timeout, retransmission, transfer intact;
+3. the receiver starts late: at least one SET timeout, retransmission, transfer
+   intact;
 4. no receiver: three SET attempts, three alarms, failure reported;
 5. the cable is cut in the middle of the transfer: retransmissions and an
    intact file;
