@@ -38,10 +38,10 @@ sleep 1
 TX_PID=$!
 
 sleep 1
-echo "OFF (canal desligado)"
+echo "OFF (cable disconnected)"
 echo off >&3
 sleep 4
-echo "ON (canal religado)"
+echo "ON (cable reconnected)"
 echo on >&3
 
 wait "$TX_PID"
