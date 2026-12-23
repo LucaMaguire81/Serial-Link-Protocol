@@ -1,0 +1,39 @@
+Starting link-layer protocol application
+  - Serial port: /tmp/ttyS11
+  - Role: rx
+  - Baudrate: 9600
+  - Number of tries: 3
+  - Timeout: 4
+  - Filename: penguin-received.gif
+llOpenRx: serial port /tmp/ttyS11 opened
+llOpenRx: UA sent
+llOpenRx: connection established
+llReceive: I(Ns=0) accepted (20 bytes), RR(N(r)=1) sent
+receiveFile: START received (name='penguin-received.gif', size=10968)
+llReceive: wrong BCC2, sending REJ(N(r)=1)
+llReceive: I(Ns=1) accepted (1000 bytes), RR(N(r)=0) sent
+llReceive: I(Ns=0) accepted (1000 bytes), RR(N(r)=1) sent
+llReceive: I(Ns=1) accepted (1000 bytes), RR(N(r)=0) sent
+llReceive: I(Ns=0) accepted (1000 bytes), RR(N(r)=1) sent
+llReceive: I(Ns=1) accepted (1000 bytes), RR(N(r)=0) sent
+llReceive: I(Ns=0) accepted (1000 bytes), RR(N(r)=1) sent
+llReceive: I(Ns=1) accepted (1000 bytes), RR(N(r)=0) sent
+llReceive: I(Ns=0) accepted (1000 bytes), RR(N(r)=1) sent
+llReceive: I(Ns=1) accepted (1000 bytes), RR(N(r)=0) sent
+llReceive: I(Ns=0) accepted (1000 bytes), RR(N(r)=1) sent
+llReceive: I(Ns=1) accepted (1000 bytes), RR(N(r)=0) sent
+llReceive: I(Ns=0) accepted (4 bytes), RR(N(r)=1) sent
+llReceive: I(Ns=1) accepted (20 bytes), RR(N(r)=0) sent
+receiveFile: END received
+receiveFile: transferred 10968 of 10968 bytes
+llCloseRx: DISC sent (attempt 1/3)
+llCloseRx: UA received
+--- Link layer statistics (Rx) ---
+I frames sent:           0
+I frames received:       14
+I retransmissions:       0
+Payload octets sent:     0
+Payload octets received: 11044
+----------------------------------
+llCloseRx: serial port /tmp/ttyS11 closed
+applicationLayer: receiver finished (success)

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Lab 1 - Eficiência do Protocolo</title>
+<style>
+  @page { size: A4; margin: 1.55cm 1.7cm 1.5cm 1.7cm; }
+  body { font-family: "Liberation Serif", "Times New Roman", serif;
+         font-size: 11pt; line-height: 1.24; color: #111; margin: 0; }
+  h1 { font-size: 16pt; text-align: center; margin: 0 0 2pt 0; }
+  .authors { text-align: center; font-size: 10.5pt; margin: 0 0 2pt 0; }
+  .class { text-align: center; font-size: 10pt; color: #333; margin: 0 0 8pt 0; }
+  h2 { font-size: 12pt; margin: 9pt 0 3pt 0; }
+  p { text-align: justify; margin: 0 0 6pt 0; }
+  figure { margin: 3pt 0 4pt 0; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; height: auto; }
+  figcaption { font-size: 8.8pt; text-align: justify; margin-top: 2pt; color: #222; }
+  table { border-collapse: collapse; width: 100%; font-size: 9pt;
+          margin: 3pt 0 6pt 0; page-break-inside: avoid; }
+  th, td { border: 0.5pt solid #999; padding: 2pt 3pt; text-align: center; }
+  th { background: #eee; }
+  .eq { text-align: center; font-style: italic; margin: 3pt 0 5pt 0; }
+  .caption { font-size: 9pt; }
+  table.compact { font-size: 8pt; }
+  table.compact th, table.compact td { padding: 1pt 2pt; }
+</style>
+</head>
+<body>
+
+<h1>Lab 1: Caracterização da eficiência do protocolo</h1>
+<div class="authors">Lucas Almeida e Silva Tavares &nbsp;&middot;&nbsp; Pedro Mestre Ribeiro</div>
+<div class="class">Redes de Computadores, L.EIC, Turma 4, FEUP</div>
+
+<h2>Resumo</h2>
+<p>Este relatório caracteriza a eficiência do protocolo Stop-and-Wait ARQ do primeiro trabalho laboratorial. A eficiência medida é <i>S</i> = <i>R</i>/<i>C</i>, em que <i>R</i> é o débito útil do ficheiro e <i>C</i> o baud rate. Utilizou-se um ficheiro de 4096 bytes, três repetições por ponto e o cabo virtual para variar um parâmetro de cada vez: baud rate, atraso de propagação, tamanho do fragmento de dados e taxa de erro de bit. Para <i>C</i> &ge; 4800 bit/s, <i>S</i> estabilizou entre 0,73 e 0,75; às taxas de 1200 e 2400 bit/s, as transferências falharam por o tempo de transmissão de um frame de 1003 bytes exceder o <i>timeout</i> fixo de 4 s. O atraso de propagação de 100 ms, o fragmento de 100 bytes e <i>BER</i> = 10<sup>&minus;5</sup> reduziram <i>S</i> para 0,54, 0,67 e 0,61, respetivamente. O modelo adaptado, que inclui o formato série 8-N-1, os cabeçalhos, os ACKs e o <i>timeout</i> fixo, reproduziu as tendências observadas; o modelo ideal sobrestimou a eficiência.</p>
+
+<h2>Introdução</h2>
+<p>O protocolo implementado assegura transferência fiável de um ficheiro sobre uma ligação série RS-232. A camada de ligação de dados delimita frames com flags, aplica <i>byte stuffing</i> para evitar flags nos dados, deteta erros com BCC1 e BCC2 e usa Stop-and-Wait ARQ: o transmissor envia um frame de informação, aguarda um ACK (RR para receção correta ou REJ para erro) e retransmite após <i>timeout</i>. A numeração módulo 2 distingue frames novos de duplicados.</p>
+<p>O objetivo deste trabalho é quantificar a eficiência desse mecanismo em função da taxa de erro, do atraso de propagação, do baud rate e do tamanho do fragmento de dados, que determina o tamanho do frame, e comparar os resultados com o modelo ideal de ARQ. A análise identifica o principal fator limitante do protocolo e a validade das fórmulas ideais.</p>
+
+<h2>Metodologia</h2>
+<p>Os ensaios foram realizados na mesma máquina, com os processos transmissor e recetor ligados pelos portos virtuais criados pelo programa <i>cable</i>. Este programa permite alterar <i>C</i>, <i>Tprop</i> e <i>BER</i> em tempo real. Usou-se um ficheiro de 4096 bytes (o primeiro bloco do <i>penguin.gif</i>) e três repetições por configuração; o desvio-padrão de <i>S</i> foi inferior a 0,006 em todos os pontos. O tempo <i>T</i> foi medido entre o arranque do transmissor e o encerramento do processo, com o recetor arrancado primeiro; como inclui a abertura e o fecho da ligação, <i>S</i> caracteriza a eficiência fim-a-fim do processo. O ficheiro recebido foi comparado byte a byte com o original em todos os ensaios. Cada experiência variou um único parâmetro, mantendo os restantes fixos (Tabela 1).</p>
+
+<table>
+<tr><th>Experiência</th><th><i>C</i> (bit/s)</th><th><i>Tprop</i> (ms)</th><th><i>BER</i></th><th><i>L</i> (bytes)</th></tr>
+<tr><td>A: baud rate</td><td>1200 a 115200</td><td>0</td><td>0</td><td>997</td></tr>
+<tr><td>B: propagação</td><td>9600</td><td>0 a 100</td><td>0</td><td>997</td></tr>
+<tr><td>C: tamanho do fragmento</td><td>9600</td><td>0</td><td>0</td><td>100 a 997</td></tr>
+<tr><td>D: erro de bit</td><td>9600</td><td>0</td><td>0 a 2&times;10<sup>&minus;5</sup></td><td>997</td></tr>
+</table>
+<p class="caption"><b>Tabela 1.</b> Configurações usadas. <i>L</i> é o número de bytes do ficheiro por pacote DATA; o frame I correspondente tem <i>L</i>+3 bytes de carga útil e 6 bytes de cabeçalho/trailer.</p>
+
+<p>A eficiência medida é <i>S</i> = <i>R</i>/<i>C</i>, com <i>R</i> = 8&middot;4096/<i>T</i>. Na teoria, <i>Tf</i> = 10&middot;(<i>L</i>+9)/<i>C</i>: cada octeto ocupa 10 bits na linha (8-N-1) e o frame I transporta <i>L</i>+3 bytes de carga útil mais 6 bytes de cabeçalho/trailer. Define-se ainda <i>a</i> = <i>Tprop</i>/<i>Tf</i>.</p>
+<p>O modelo ideal apresentado nas aulas é <i>S</i> = (1&minus;<i>p<sub>e</sub></i>)/(1+2<i>a</i>), com <i>p<sub>e</sub></i> = FER = 1&minus;(1&minus;<i>BER</i>)<sup>8(<i>L</i>+9)</sup>, em que o frame I tem <i>L</i>+9 bytes. O modelo adaptado contabiliza os 3 bytes de cabeçalho do pacote DATA, os ACKs de 5 bytes, os quatro frames de supervisão (SET, UA, DISC e UA), a probabilidade de erro conjunta no frame e no ACK e o número de frames da transferência; usa o <i>timeout</i> fixo de 4 s como condição de falha, prevendo a falha da ligação quando <i>Tf</i> &gt; 4 s.</p>
+
+<h2>Resultados</h2>
+<figure>
+  <img src="out/fig1.png" alt="Figura 1" width="665" height="215">
+  <figcaption><b>Figura 1.</b> Eficiência medida e modelos de eficiência: (a) <i>S</i> em função do baud rate, com <i>Tprop</i> = 0 e <i>BER</i> = 0; (b) <i>S</i> em função do atraso de propagação, com <i>C</i> = 9600 bit/s. As cruzes vermelhas assinalam as transferências que falharam por <i>timeout</i> (apenas em (a)).</figcaption>
+</figure>
+
+<p>A Figura 1(a) mostra que <i>S</i> se mantém entre 0,731 e 0,750 para <i>C</i> entre 4800 e 57600 bit/s, descendo para 0,686 a 115200 bit/s. Às taxas de 1200 e 2400 bit/s, as transferências falharam: um frame de 1003 bytes demora 8,36 s e 4,18 s a transmitir, respetivamente, ultrapassando o <i>timeout</i> de 4 s, pelo que o transmissor retransmite antes de o recetor responder. O modelo adaptado, que impõe essa condição, prevê corretamente a falha; o modelo ideal prevê <i>S</i> = 1.</p>
+
+<p>Para <i>C</i> &ge; 4800, o patamar entre 0,73 e 0,75 resulta do formato 8-N-1 e do <i>overhead</i> de framing: apenas 8 dos 10 bits de cada octeto transportam dados e cada frame I é seguido de um ACK de 5 bytes. O modelo adaptado prevê 0,757; a diferença residual, entre 0,007 e 0,026, resulta do tempo de arranque e encerramento dos processos e do <i>byte stuffing</i>. </p>
+
+<p>A descida para 0,686 a 115200 bit/s resulta do tempo de arranque e encerramento dos processos, que se torna comparável ao tempo útil de transmissão.</p>
+
+<p>A Figura 1(b) mostra que a propagação penaliza o Stop-and-Wait. <i>S</i> cai de 0,743 (0 ms) para 0,722 (10 ms) e 0,537 (100 ms). Para 100 ms, tem-se <i>a</i> &asymp; 0,096: o modelo ideal prevê 0,840 e o modelo adaptado prevê 0,541. O valor medido é inferior ao do modelo adaptado porque a medição inclui o tempo de arranque e encerramento dos processos, ausentes do modelo. A tendência do modelo ideal é válida, mas este sobrestima a eficiência absoluta.</p>
+
+<figure>
+  <img src="out/fig2.png" alt="Figura 2" width="665" height="215">
+  <figcaption><b>Figura 2.</b> (c) Eficiência em função do tamanho do fragmento de dados <i>L</i>, com <i>C</i> = 9600 bit/s; (d) eficiência em função da taxa de erro de bit, com <i>C</i> = 9600 bit/s. O eixo de <i>BER</i> é logarítmico; o ponto <i>BER</i> = 0 foi colocado em 10<sup>&minus;7</sup> por conveniência de representação.</figcaption>
+</figure>
+
+<p>A Figura 2(c) mostra o efeito do tamanho do fragmento de dados <i>L</i>. <i>S</i> cresce de 0,668 com <i>L</i> = 100 bytes para 0,745 com <i>L</i> = 997 bytes, porque o <i>overhead</i> por frame é amortizado em mais dados úteis. O modelo adaptado aproxima os valores medidos (0,678 e 0,757, respetivamente); a diferença residual tem a origem descrita na Figura 1(a). O modelo ideal prevê <i>S</i> = 1 em todos os pontos, pois assume transmissão sem <i>overhead</i>.</p>
+
+<p>A Figura 2(d) mostra o efeito da taxa de erro de bit. Para <i>BER</i> = 0 e 5&times;10<sup>&minus;6</sup>, a transferência usou um frame por pacote e <i>S</i> &asymp; 0,747. Com <i>BER</i> = 10<sup>&minus;5</sup> e 2&times;10<sup>&minus;5</sup> ocorreu uma retransmissão por transferência e <i>S</i> desceu para 0,605, porque cada erro consome um frame adicional. Para <i>L</i> = 997, estes valores correspondem a FER &asymp; 0,077 e 0,149. O <i>cable</i> aplica a <i>BER</i> nas duas direções, pelo que erros em ACKs também provocam retransmissões. O modelo ideal prevê 0,923 e 0,851; o modelo adaptado prevê 0,702 e 0,650. A discrepância revela o custo do <i>timeout</i> fixo: quando um ACK se perde, o transmissor espera 4 s, cerca de 3,8 vezes o tempo de um frame a 9600 bit/s (1,05 s). Neste ficheiro curto, <i>BER</i> = 10<sup>&minus;5</sup> e 2&times;10<sup>&minus;5</sup> produzem o mesmo efeito médio.</p>
+
+<table class="compact">
+<tr><th>Exp.</th><th>Valores do parâmetro</th><th><i>R</i> (bit/s)</th><th>FER</th></tr>
+<tr><td>A</td><td><i>C</i> = 4800, 9600, 19200, 38400, 57600, 115200</td><td>3 599; 7 148; 14 383; 28 059; 42 774; 79 000</td><td>0</td></tr>
+<tr><td>B</td><td><i>Tprop</i> = 0, 1, 10, 100 ms</td><td>7 137; 7 133; 6 930; 5 159</td><td>0</td></tr>
+<tr><td>C</td><td><i>L</i> = 100, 300, 500, 997 bytes</td><td>6 412; 6 991; 7 065; 7 150</td><td>0</td></tr>
+<tr><td>D</td><td><i>BER</i> = 0; 5&times;10<sup>&minus;6</sup>; 10<sup>&minus;5</sup>; 2&times;10<sup>&minus;5</sup></td><td>7 173; 7 167; 5 813; 5 805</td><td>0; 0,039; 0,077; 0,149</td></tr>
+</table>
+<p class="caption"><b>Tabela 2.</b> Débito útil <i>R</i> e FER por configuração, na ordem dos valores. As taxas de 1200 e 2400 bit/s não têm <i>R</i> válido por falha.</p>
+
+<h2>Conclusões</h2>
+<p>O protocolo atinge <i>S</i> &asymp; 0,75 quando <i>Tf</i> está entre 0,17 s e 2,1 s e <i>BER</i> = 0. O limite prático é imposto pelo formato 8-N-1, pelos cabeçalhos e pelos ACKs; o modelo ideal, sem <i>overhead</i>, sobrestima a eficiência. O <i>timeout</i> fixo de 4 s domina o desempenho para <i>C</i> &le; 2400 bit/s e na presença de erros: às taxas de 1200 e 2400 bit/s, frames de 1003 bytes são inviáveis, e uma retransmissão faz cair <i>S</i> de 0,75 para 0,61. O modelo adaptado aproxima melhor os valores absolutos. Como melhorias, destacam-se um <i>timeout</i> proporcional a <i>Tf</i>+2<i>Tprop</i>, um fragmento adaptativo e um protocolo de janela (Go-Back-N ou Selective Repeat) para reduzir o custo da propagação.</p>
+
+</body>
+</html>

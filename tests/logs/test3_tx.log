@@ -1,0 +1,19 @@
+Starting link-layer protocol application
+  - Serial port: /tmp/ttyS10
+  - Role: tx
+  - Baudrate: 9600
+  - Number of tries: 3
+  - Timeout: 4
+  - Filename: penguin.gif
+llOpenTx: serial port /tmp/ttyS10 opened
+llOpenTx: SET sent (attempt 1/3)
+alarmHandler: alarm #1
+llOpenTx: no UA received (attempt 1/3)
+llOpenTx: SET sent (attempt 2/3)
+alarmHandler: alarm #2
+llOpenTx: no UA received (attempt 2/3)
+llOpenTx: SET sent (attempt 3/3)
+alarmHandler: alarm #3
+llOpenTx: no UA received (attempt 3/3)
+llOpenTx: failed after 3 attempts
+applicationLayer: llOpenTx failed

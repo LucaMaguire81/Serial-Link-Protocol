@@ -1,0 +1,33 @@
+2026/11/02 16:19:53 socat[35267] N PTY is /dev/pts/0
+2026/11/02 16:19:53 socat[35267] N PTY is /dev/pts/2
+2026/11/02 16:19:53 socat[35267] N starting data transfer loop with FDs [5,5] and [7,7]
+2026/11/02 16:19:54 socat[35270] N PTY is /dev/pts/3
+2026/11/02 16:19:54 socat[35270] N PTY is /dev/pts/4
+2026/11/02 16:19:54 socat[35270] N starting data transfer loop with FDs [5,5] and [7,7]
+Could not set realtime priority: Operation not permitted
+2026/11/02 16:19:56 socat[35267] N write(7, 0x6177ffab0000, 5) completed
+2026/11/02 16:19:56 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:19:56 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:19:56 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:19:56 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:19:56 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:20:00 socat[35267] N write(7, 0x6177ffab0000, 5) completed
+2026/11/02 16:20:00 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:20:00 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:20:00 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:20:00 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:20:00 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:20:04 socat[35267] N write(7, 0x6177ffab0000, 5) completed
+2026/11/02 16:20:04 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:20:04 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:20:04 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:20:04 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:20:04 socat[35270] N write(5, 0x61632eb88000, 1) completed
+2026/11/02 16:20:08 socat[35267] N socat_signal(): handling signal 15
+2026/11/02 16:20:08 socat[35267] W exiting on signal 15
+2026/11/02 16:20:08 socat[35267] N socat_signal(): finishing signal 15
+2026/11/02 16:20:08 socat[35267] N exit(143)
+2026/11/02 16:20:08 socat[35270] N socat_signal(): handling signal 15
+2026/11/02 16:20:08 socat[35270] W exiting on signal 15
+2026/11/02 16:20:08 socat[35270] N socat_signal(): finishing signal 15
+2026/11/02 16:20:08 socat[35270] N exit(143)

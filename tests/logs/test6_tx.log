@@ -1,0 +1,57 @@
+Starting link-layer protocol application
+  - Serial port: /tmp/ttyS10
+  - Role: tx
+  - Baudrate: 9600
+  - Number of tries: 3
+  - Timeout: 4
+  - Filename: penguin.gif
+llOpenTx: serial port /tmp/ttyS10 opened
+llOpenTx: SET sent (attempt 1/3)
+llOpenTx: connection established
+llSend: I(Ns=0) sent (attempt 1/3, 26 octets)
+llSend: I(Ns=0) acknowledged
+sendFile: START sent (name='penguin.gif', size=10968)
+llSend: I(Ns=1) sent (attempt 1/3, 1012 octets)
+alarmHandler: alarm #1
+llSend: no valid acknowledgement (attempt 1/3)
+llSend: I(Ns=1) sent (attempt 2/3, 1012 octets)
+alarmHandler: alarm #2
+llSend: no valid acknowledgement (attempt 2/3)
+llSend: I(Ns=1) sent (attempt 3/3, 1012 octets)
+llSend: I(Ns=1) acknowledged
+llSend: I(Ns=0) sent (attempt 1/3, 1013 octets)
+llSend: I(Ns=0) acknowledged
+llSend: I(Ns=1) sent (attempt 1/3, 1014 octets)
+llSend: I(Ns=1) acknowledged
+llSend: I(Ns=0) sent (attempt 1/3, 1010 octets)
+llSend: I(Ns=0) acknowledged
+llSend: I(Ns=1) sent (attempt 1/3, 1015 octets)
+llSend: I(Ns=1) acknowledged
+llSend: I(Ns=0) sent (attempt 1/3, 1013 octets)
+llSend: I(Ns=0) acknowledged
+llSend: I(Ns=1) sent (attempt 1/3, 1007 octets)
+llSend: I(Ns=1) acknowledged
+llSend: I(Ns=0) sent (attempt 1/3, 1008 octets)
+llSend: I(Ns=0) acknowledged
+llSend: I(Ns=1) sent (attempt 1/3, 1011 octets)
+llSend: I(Ns=1) acknowledged
+llSend: I(Ns=0) sent (attempt 1/3, 1011 octets)
+llSend: I(Ns=0) acknowledged
+llSend: I(Ns=1) sent (attempt 1/3, 1020 octets)
+llSend: I(Ns=1) acknowledged
+llSend: I(Ns=0) sent (attempt 1/3, 10 octets)
+llSend: I(Ns=0) acknowledged
+llSend: I(Ns=1) sent (attempt 1/3, 26 octets)
+llSend: I(Ns=1) acknowledged
+sendFile: END sent, file 'penguin.gif' transferred (10968 bytes)
+llCloseTx: DISC sent (attempt 1/3)
+llCloseTx: UA sent
+--- Link layer statistics (Tx) ---
+I frames sent:           16
+I frames received:       0
+I retransmissions:       2
+Payload octets sent:     13044
+Payload octets received: 0
+----------------------------------
+llCloseTx: serial port /tmp/ttyS10 closed
+applicationLayer: transmitter finished (success)
