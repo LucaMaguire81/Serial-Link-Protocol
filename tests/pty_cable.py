@@ -38,6 +38,9 @@ class PtyCable:
         self._flags = 0
         self._cut_at_flags = None
         self._flip_at = None
+        self._flip_armed = False
+        self._flip_pos = 0          # bytes seen since the last flag
+        self._flip_escape = False
         self._cut_reverse_at = None
         self._stop = threading.Event()
         self._lock = threading.Lock()
@@ -110,9 +113,43 @@ class PtyCable:
             self._cut_reverse_at = self._forwarded + nbytes
 
     def flip_after(self, nbytes):
-        """Flip one bit of one byte after nbytes more left the transmitter."""
+        """Flip one bit of a payload byte once nbytes more left the transmitter."""
         with self._lock:
             self._flip_at = self._forwarded + nbytes
+
+    def _apply_flip(self, data):
+        """Return data with one payload bit flipped once the trigger is reached.
+
+        The flipped byte is always inside the data field of an information
+        frame (at least the fourth byte after the opening flag): the header
+        stays valid, so the receiver detects a wrong BCC2 and answers REJ.
+        That keeps the test independent of how the pseudo-terminal splits a
+        frame into read chunks, which differs between macOS and Linux.
+        """
+        if self._flip_at is not None and self._forwarded >= self._flip_at:
+            self._flip_armed = True
+            self._flip_at = None
+        if not self._flip_armed:
+            return data
+        out = bytearray(data)
+        for i, byte in enumerate(out):
+            if self._flip_escape:
+                self._flip_escape = False
+                self._flip_pos += 1
+                continue
+            if byte == 0x7E:
+                self._flip_pos = 0
+                continue
+            self._flip_pos += 1
+            if byte == 0x7D:
+                self._flip_escape = True
+                continue
+            if self._flip_pos >= 4:
+                out[i] = byte ^ 0x01
+                self.flips += 1
+                self._flip_armed = False
+                break
+        return bytes(out)
 
     def _run(self):
         sources = [self.tx_master, self.rx_master]
@@ -132,10 +169,7 @@ class PtyCable:
                     cut_now = False
                     if fd == self.tx_master:
                         self._forwarded += len(data)
-                        if self._flip_at is not None and self._forwarded >= self._flip_at:
-                            data = bytes([data[0] ^ 0x01]) + data[1:]
-                            self.flips += 1
-                            self._flip_at = None
+                        data = self._apply_flip(data)
                         if (self._cut_reverse_at is not None
                                 and self._forwarded >= self._cut_reverse_at):
                             self.rx_to_tx_on = False
