@@ -118,18 +118,18 @@ def panel(ax, data, xs, label_x, title, model_xs=None, ideal_xs=None,
     good = [d for d in data if d["n_ok"] > 0]
     ax.errorbar([d["x"] for d in good], [d["S"] for d in good],
                 yerr=[d["sd"] for d in good], fmt="o-", capsize=3,
-                color="C0", label="Medido")
+                color="C0", label="Measured")
     if failure_xs:
         ax.plot(failure_xs, [0] * len(failure_xs), "x", color="C3",
-                markersize=7, label="Falha (timeout)")
+                markersize=7, label="Failure (timeout)")
     if model_xs is not None:
-        ax.plot(model_xs, model_vals, "--", color="C1", label="Modelo adaptado")
+        ax.plot(model_xs, model_vals, "--", color="C1", label="Adapted model")
     if ideal_xs is not None:
-        ax.plot(ideal_xs, ideal_vals, ":", color="C2", label="Modelo ideal")
+        ax.plot(ideal_xs, ideal_vals, ":", color="C2", label="Ideal model")
     if xscale == "log":
         ax.set_xscale("log")
     ax.set_xlabel(label_x)
-    ax.set_ylabel("Eficiência S")
+    ax.set_ylabel("Efficiency S")
     ax.set_title(title)
     ax.set_ylim(-0.03, 1.02)
     ax.legend(fontsize=7, loc="center left")
@@ -165,7 +165,7 @@ def main():
     idealP = [ideal_s(9600, d["x"], 0.0, 997) for d in dP]
     panel(axes[1], [{"x": d["x"] / 1000.0, "S": d["S"], "sd": d["sd"], "n_ok": d["n_ok"]}
                     for d in dP],
-          xsP, "Tprop (ms)", "(b) S vs. propagação",
+          xsP, "Tprop (ms)", "(b) S vs. propagation delay",
           model_xs=xsP, ideal_xs=xsP, model_vals=modelP, ideal_vals=idealP)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig1.png"), bbox_inches="tight")
@@ -178,8 +178,8 @@ def main():
     xsL = [d["x"] for d in dL]
     modelL = [model_s(9600, 0, 0.0, x) for x in xsL]
     idealL = [ideal_s(9600, 0, 0.0, x) for x in xsL]
-    panel(axes[0], dL, xsL, "L (bytes de dados por pacote DATA)",
-          "(c) S vs. tamanho do fragmento L",
+    panel(axes[0], dL, xsL, "L (data bytes per DATA packet)",
+          "(c) S vs. fragment size L",
           model_xs=xsL, ideal_xs=xsL, model_vals=modelL, ideal_vals=idealL)
 
     dB = aggregate(rows, "ber", "ber")
@@ -188,7 +188,7 @@ def main():
     idealB = [ideal_s(9600, 0, max(d["x"], 0.0), 997) for d in dB]
     panel(axes[1], [{"x": x, "S": d["S"], "sd": d["sd"], "n_ok": d["n_ok"]}
                     for x, d in zip(xsB, dB)],
-          xsB, "BER", "(d) S vs. taxa de erro de bit",
+          xsB, "BER", "(d) S vs. bit error rate",
           model_xs=xsB, ideal_xs=xsB, model_vals=modelB, ideal_vals=idealB,
           xscale="log")
     fig.tight_layout()
