@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Build output
+/bin/main
+/bin/cable
+*.o
+
+# Files produced by a transfer or by the test harness
+penguin-received.gif
+tests/cable_directional
+tests/efficiency/bin/
+__pycache__/
+*.pyc
+
+# Editors
+.vscode/
